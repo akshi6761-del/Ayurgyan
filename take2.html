@@ -1,0 +1,2388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AyurGyan — Ancient Wisdom, Modern Insight</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --cream: #F5EFE0;
+            --cream-dark: #E8DFC8;
+            --cream-light: #FAF7F0;
+            --green-deep: #0F2B06;
+            --green-dark: #1A3A0A;
+            --green-mid: #3D6B1E;
+            --green-sage: #7D8C5C;
+            --green-light: #A8B88C;
+            --green-pale: #D4DFC0;
+            --gold: #C8A951;
+            --gold-dark: #A68B3C;
+            --gold-light: #E0C878;
+            --brown-dark: #2C1810;
+            --brown-mid: #5C4A3A;
+            --brown-light: #8B7355;
+            --border: #C8B898;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--cream);
+            color: var(--brown-dark);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: 'Cinzel', serif;
+        }
+
+        .font-display {
+            font-family: 'Cinzel Decorative', serif;
+        }
+
+        /* Noise texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: all 0.4s ease;
+            padding: 1rem 2rem;
+        }
+
+        nav.scrolled {
+            background: rgba(15, 43, 6, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 0.6rem 2rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        nav a {
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--gold-light) !important;
+        }
+
+        /* Hero */
+        #hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(160deg, var(--green-deep) 0%, #132A08 40%, #1D3F0F 70%, var(--green-dark) 100%);
+            overflow: hidden;
+        }
+
+        #hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 30% 50%, rgba(200, 169, 81, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(125, 140, 92, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        #particles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .mandala-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(200, 169, 81, 0.15);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        /* Section styling */
+        .section-alt {
+            background: var(--cream-dark);
+        }
+
+        .section-dark {
+            background: var(--green-deep);
+            color: var(--cream);
+        }
+
+        /* Reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .reveal-delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        .reveal-delay-5 {
+            transition-delay: 0.5s;
+        }
+
+        .reveal-delay-6 {
+            transition-delay: 0.6s;
+        }
+
+        .reveal-delay-7 {
+            transition-delay: 0.7s;
+        }
+
+        .reveal-delay-8 {
+            transition-delay: 0.8s;
+        }
+
+        /* Herb cards */
+        .herb-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .herb-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(44, 24, 16, 0.15);
+        }
+
+        .herb-card .herb-bg {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .herb-card .herb-info {
+            padding: 1.5rem;
+            background: white;
+        }
+
+        .herb-card .herb-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 43, 6, 0.8) 0%, transparent 60%);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .herb-card:hover .herb-overlay {
+            opacity: 1;
+        }
+
+        /* Quiz */
+        .quiz-option {
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--green-mid);
+            background: rgba(61, 107, 30, 0.05);
+            transform: translateX(4px);
+        }
+
+        .quiz-option.selected {
+            border-color: var(--green-mid);
+            background: rgba(61, 107, 30, 0.1);
+        }
+
+        .progress-fill {
+            transition: width 0.5s ease;
+        }
+
+        /* Dosha result bars */
+        .dosha-bar {
+            height: 32px;
+            border-radius: 8px;
+            background: var(--cream-dark);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .dosha-bar-fill {
+            height: 100%;
+            border-radius: 8px;
+            transition: width 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            width: 0;
+        }
+
+        /* Research */
+        .search-input {
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            transition: border-color 0.3s ease;
+            background: white;
+            width: 100%;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--green-mid);
+            box-shadow: 0 0 0 4px rgba(61, 107, 30, 0.1);
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            border: 2px solid var(--border);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--brown-mid);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: var(--green-mid);
+            background: var(--green-mid);
+            color: white;
+        }
+
+        .paper-card {
+            background: linear-gradient(135deg, #b69e63, #e2b858);
+            /* soft cream */
+            border-radius: 16px;
+            padding: 1.5rem;
+            border-left: 5px solid #c2b07e;
+            /* gold accent */
+            box-shadow: 0 6px 20px rgba(197, 109, 109, 0.15);
+            transition: all 0.3s ease;
+            color: #2C1810;
+            /* DARK TEXT (important fix) */
+        }
+
+        .paper-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Chatbot */
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--green-mid), var(--green-dark));
+            color: var(--gold-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(15, 43, 6, 0.4);
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 28px rgba(15, 43, 6, 0.5);
+        }
+
+        .chatbot-panel {
+            position: fixed;
+            bottom: 6rem;
+            right: 2rem;
+            width: 400px;
+            max-height: 550px;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            transform: scale(0) translateY(20px);
+            transform-origin: bottom right;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden;
+        }
+
+        .chatbot-panel.open {
+            transform: scale(1) translateY(0);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            max-height: 380px;
+        }
+
+        .chat-msg {
+            max-width: 85%;
+            padding: 0.8rem 1rem;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .chat-msg.bot {
+            background: var(--cream-dark);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-msg.user {
+            background: var(--green-mid);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+            padding: 0.8rem 1rem;
+            background: var(--cream-dark);
+            border-radius: 16px;
+            border-bottom-left-radius: 4px;
+            width: fit-content;
+        }
+
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            background: var(--brown-light);
+            border-radius: 50%;
+            animation: typingBounce 1.4s infinite;
+        }
+
+        .typing-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typingBounce {
+
+            0%,
+            60%,
+            100% {
+                transform: translateY(0);
+            }
+
+            30% {
+                transform: translateY(-8px);
+            }
+        }
+
+        /* Scroll to top */
+        #scrollTop {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: none;
+            background: var(--gold);
+            color: var(--green-deep);
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 999;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(200, 169, 81, 0.4);
+        }
+
+        #scrollTop.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #scrollTop:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(200, 169, 81, 0.5);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 5rem;
+            right: 2rem;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            background: var(--green-dark);
+            color: var(--cream);
+            z-index: 10000;
+            transform: translateX(120%);
+            transition: transform 0.4s ease;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            font-size: 1rem;
+            max-width: 360px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        /* Section divider */
+        .section-divider {
+            height: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-divider svg {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+        }
+
+        /* Floating glow blobs */
+        .glow-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            opacity: 0.15;
+        }
+
+        /* Responsive */
+        @media(max-width:768px) {
+            .chatbot-panel {
+                width: calc(100vw - 2rem);
+                right: 1rem;
+                bottom: 5.5rem;
+                max-height: 450px;
+            }
+
+            nav {
+                padding: 0.8rem 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem !important;
+            }
+
+            .mandala-ring {
+                display: none;
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .reveal {
+                transition: none;
+                opacity: 1;
+                transform: none;
+            }
+
+            .herb-card,
+            .quiz-option,
+            .paper-card,
+            .chatbot-toggle,
+            #scrollTop {
+                transition: none;
+            }
+
+            .dosha-bar-fill {
+                transition: none;
+            }
+
+            .typing-dots span {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav id="mainNav" class="flex items-center justify-between">
+        <a href="#hero" class="font-display text-xl tracking-wider"
+            style="color:var(--gold-light);text-decoration:none;">
+            <i class="fa-solid fa-om mr-2"></i>AyurGyan
+        </a>
+      ```html id="r7m2q4"
+<div class="hidden md:flex items-center gap-8">
+
+  <a href="#about"
+  class="text-sm tracking-widest uppercase"
+  style="color:var(--cream);text-decoration:none;">
+
+  Wisdom
+
+  </a>
+
+  <a href="#herbs"
+  class="text-sm tracking-widest uppercase"
+  style="color:var(--cream);text-decoration:none;">
+
+  Herbs
+
+  </a>
+
+  <a href="#quiz"
+  class="text-sm tracking-widest uppercase"
+  style="color:var(--cream);text-decoration:none;">
+
+  Dosha Quiz
+
+  </a>
+
+  <a href="#research"
+  class="text-sm tracking-widest uppercase"
+  style="color:var(--cream);text-decoration:none;">
+
+  Research
+
+  </a>
+
+  <a href="#tracker"
+  class="text-sm tracking-widest uppercase"
+  style="color:var(--cream);text-decoration:none;">
+
+  Tracker
+
+  </a>
+
+</div>
+```
+
+        <button id="mobileMenuBtn" class="md:hidden text-xl"
+            style="color:var(--gold-light);background:none;border:none;cursor:pointer;">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 z-50 hidden"
+        style="background:rgba(15,43,6,0.97);backdrop-filter:blur(20px);">
+        <div class="flex flex-col items-center justify-center h-full gap-8">
+            <a href="#about" class="mobile-nav-link text-2xl tracking-widest uppercase"
+                style="color:var(--cream);text-decoration:none;">Wisdom</a>
+            <a href="#herbs" class="mobile-nav-link text-2xl tracking-widest uppercase"
+                style="color:var(--cream);text-decoration:none;">Herbs</a>
+            <a href="#quiz" class="mobile-nav-link text-2xl tracking-widest uppercase"
+                style="color:var(--cream);text-decoration:none;">Dosha Quiz</a>
+            <a href="#research" class="mobile-nav-link text-2xl tracking-widest uppercase"
+                style="color:var(--cream);text-decoration:none;">Research</a>
+            <button id="mobileMenuClose" class="mt-8 text-3xl"
+                style="color:var(--gold);background:none;border:none;cursor:pointer;">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <canvas id="particles"></canvas>
+        <div class="mandala-ring" style="width:500px;height:500px;opacity:0.3;"></div>
+        <div class="mandala-ring" style="width:650px;height:650px;opacity:0.15;border-style:dashed;"></div>
+        <div class="mandala-ring" style="width:800px;height:800px;opacity:0.08;"></div>
+        <div class="hero-content px-4">
+            <p class="text-sm tracking-[0.4em] uppercase mb-4" style="color:var(--gold);">From the Roots of Gurukul
+                Tradition</p>
+            <h1 class="font-display text-5xl md:text-7xl lg:text-8xl mb-6" style="color:var(--cream);line-height:1.1;">
+                Ayur<span style="color:var(--gold);">Gyan</span>
+            </h1>
+            <p class="text-lg md:text-xl italic mb-2"
+                style="color:var(--green-light);font-family:'Cormorant Garamond',serif;">
+                स्वस्थस्य स्वास्थ्य रक्षणं आतुरस्य विकार प्रशमनम्
+            </p>
+            <p class="text-base md:text-lg mb-10 max-w-xl mx-auto" style="color:rgba(245,239,224,0.7);">
+                To protect the health of the healthy and alleviate disorders of the diseased — the eternal purpose of
+                Ayurveda.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="#quiz"
+                    class="inline-block px-8 py-3 rounded-full text-sm tracking-widest uppercase font-semibold transition-all duration-300 hover:scale-105"
+                    style="background:var(--gold);color:var(--green-deep);text-decoration:none;">
+                    Discover Your Dosha
+                </a>
+                <a href="#about"
+                    class="inline-block px-8 py-3 rounded-full text-sm tracking-widest uppercase transition-all duration-300 hover:scale-105"
+                    style="border:1px solid rgba(200,169,81,0.5);color:var(--gold-light);text-decoration:none;">
+                    Explore Wisdom
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10" style="animation:float 3s ease-in-out infinite;">
+            <i class="fa-solid fa-chevron-down text-xl" style="color:rgba(200,169,81,0.5);"></i>
+        </div>
+        <style>
+            @keyframes float {
+
+                0%,
+                100% {
+                    transform: translateX(-50%) translateY(0);
+                }
+
+                50% {
+                    transform: translateX(-50%) translateY(10px);
+                }
+            }
+        </style>
+    </section>
+
+    <!-- Corrected Section: Big Boxes & Cinzel Font -->
+    <section id="about" class="py-24 px-4 md:px-8" style="background:var(--cream);">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <p class="text-sm tracking-[0.3em] uppercase mb-3" style="color:var(--green-sage);">The Foundation</p>
+                <h2 class="text-3xl md:text-5xl mb-6" style="color:var(--green-dark);">Panchamahabhuta</h2>
+                <p class="text-lg max-w-2xl mx-auto" style="color:var(--brown-mid);">
+                    All creation is composed of five great elements. Click each to explore its wisdom.
+                </p>
+            </div>
+
+            <!-- High-Visual Grid with 0.5cm (gap-2) spacing -->
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-2 max-w-7xl mx-auto px-2">
+
+                <!-- Prithvi (Earth) -->
+                <div onclick="openElementModal('prithvi')"
+                    class="group relative overflow-hidden text-center p-10 rounded-xl transition-all duration-500 hover:scale-[1.02] cursor-pointer shadow-sm flex flex-col items-center justify-center min-h-[300px]"
+                    style="background: #e8d5b7;">
+                    <div class="absolute inset-0 opacity-20 group-hover:opacity-40 transition-opacity duration-500"
+                        style="background-image: radial-gradient(#8b6914 1px, transparent 1px); background-size: 20px 20px;">
+                    </div>
+                    <i class="fa-solid fa-mountain text-5xl mb-6 relative z-10 transition-transform duration-500 group-hover:scale-110"
+                        style="color:#8B6914;"></i>
+                    <h3 class="text-2xl uppercase tracking-[0.2em] relative z-10"
+                        style="font-family: 'Cinzel', serif; color:#4a3710;">Prithvi</h3>
+                </div>
+
+                <!-- Jala (Water) -->
+                <div onclick="openElementModal('jala')"
+                    class="group relative overflow-hidden text-center p-10 rounded-xl transition-all duration-500 hover:scale-[1.02] cursor-pointer shadow-sm flex flex-col items-center justify-center min-h-[300px]"
+                    style="background: #c5d8e8;">
+                    <div class="absolute inset-0 opacity-20 group-hover:opacity-40 transition-opacity duration-500"
+                        style="background-image: repeat-linear-gradient(45deg, #2e6b8a 0, #2e6b8a 1px, transparent 0, transparent 50%); background-size: 10px 10px;">
+                    </div>
+                    <i class="fa-solid fa-droplet text-5xl mb-6 relative z-10 transition-transform duration-500 group-hover:scale-110"
+                        style="color:#2E6B8A;"></i>
+                    <h3 class="text-2xl uppercase tracking-[0.2em] relative z-10"
+                        style="font-family: 'Cinzel', serif; color:#1a3d4f;">Jala</h3>
+                </div>
+
+                <!-- Agni (Fire) -->
+                <div onclick="openElementModal('agni')"
+                    class="group relative overflow-hidden text-center p-10 rounded-xl transition-all duration-500 hover:scale-[1.02] cursor-pointer shadow-sm flex flex-col items-center justify-center min-h-[300px]"
+                    style="background: #f0c8a0;">
+                    <div class="absolute inset-0 opacity-20 group-hover:opacity-40 transition-opacity duration-500"
+                        style="background-image: linear-gradient(135deg, #c0550a 25%, transparent 25%), linear-gradient(225deg, #c0550a 25%, transparent 25%); background-size: 30px 30px;">
+                    </div>
+                    <i class="fa-solid fa-fire text-5xl mb-6 relative z-10 transition-transform duration-500 group-hover:scale-110"
+                        style="color:#C0550A;"></i>
+                    <h3 class="text-2xl uppercase tracking-[0.2em] relative z-10"
+                        style="font-family: 'Cinzel', serif; color:#5c2905;">Agni</h3>
+                </div>
+
+                <!-- Vayu (Air) -->
+                <div onclick="openElementModal('vayu')"
+                    class="group relative overflow-hidden text-center p-10 rounded-xl transition-all duration-500 hover:scale-[1.02] cursor-pointer shadow-sm flex flex-col items-center justify-center min-h-[300px]"
+                    style="background: #e0ecd0;">
+                    <div class="absolute inset-0 opacity-20 group-hover:opacity-40 transition-opacity duration-500"
+                        style="background-image: repeating-radial-gradient(circle at 0 0, transparent 0, #5a8a30 10px), repeating-linear-gradient(#e0ecd055, #e0ecd0);">
+                    </div>
+                    <i class="fa-solid fa-wind text-5xl mb-6 relative z-10 transition-transform duration-500 group-hover:scale-110"
+                        style="color:#5A8A30;"></i>
+                    <h3 class="text-2xl uppercase tracking-[0.2em] relative z-10"
+                        style="font-family: 'Cinzel', serif; color:#2d4518;">Vayu</h3>
+                </div>
+
+                <!-- Akasha (Space) -->
+                <div onclick="openElementModal('akasha')"
+                    class="group relative overflow-hidden text-center p-10 rounded-xl transition-all duration-300 hover:scale-[1.02] cursor-pointer shadow-sm flex flex-col items-center justify-center min-h-[300px]"
+                    style="background: #d8d0e8;">
+                    <div class="absolute inset-0 opacity-20 group-hover:opacity-40 transition-opacity duration-500"
+                        style="background-image: radial-gradient(circle, #6b5a8a 1px, transparent 1px); background-size: 15px 15px;">
+                    </div>
+                    <i class="fa-solid fa-circle-dot text-5xl mb-6 relative z-10 transition-transform duration-500 group-hover:scale-110"
+                        style="color:#6B5A8A;"></i>
+                    <h3 class="text-2xl uppercase tracking-[0.2em] relative z-10"
+                        style="font-family: 'Cinzel', serif; color:#352d45;">Akasha</h3>
+                </div>
+
+                
+
+                    <!-- Weekly Analysis -->
+
+                    <div id="weeklyAnalysis" class="mt-14 p-8 rounded-2xl bg-white hidden">
+
+                        <h3 class="text-3xl mb-6" style="color:var(--green-dark);">
+
+                            Weekly Wellness Analysis
+
+                        </h3>
+
+                        <p id="analysisText" style="color:var(--brown-mid);
+font-size:1.2rem;
+line-height:1.8;">
+
+                        </p>
+
+                    </div>
+
+
+
+                </div>
+    </section>
+    <!-- Doshas intro -->
+    <div class="mt-20 text-center reveal">
+        <p class="text-sm tracking-[0.3em] uppercase mb-3" style="color:var(--green-sage);">The Three Bio-Energies</p>
+        <h2 class="text-3xl md:text-5xl mb-6" style="color:var(--green-dark);">Tridosha</h2>
+        <p class="text-lg max-w-2xl mx-auto mb-12" style="color:var(--brown-mid);">
+            These five elements combine into three fundamental forces called Doshas — Vata, Pitta, and Kapha — that
+            govern all physiological and psychological functions.
+        </p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+        <div class="reveal reveal-delay-1 p-8 rounded-2xl"
+            style="background:linear-gradient(160deg,#E8ECD8,#D0D8C0);border:1px solid var(--green-pale);">
+            <div class="w-16 h-16 rounded-full flex items-center justify-center mb-5"
+                style="background:rgba(168,184,140,0.4);">
+                <i class="fa-solid fa-wind text-2xl" style="color:var(--green-mid);"></i>
+            </div>
+            <h3 class="text-2xl mb-2" style="color:var(--green-dark);">Vata</h3>
+            <p class="text-sm italic mb-3" style="color:var(--green-sage);">Vayu + Akasha</p>
+            <p class="text-base" style="color:var(--brown-mid);">The energy of movement. Governs breathing, circulation,
+                nervous impulses, and the flow of thoughts. When balanced, Vata brings creativity and flexibility.</p>
+        </div>
+        <div class="reveal reveal-delay-2 p-8 rounded-2xl"
+            style="background:linear-gradient(160deg,#F0E4D0,#E0D0B8);border:1px solid var(--border);">
+            <div class="w-16 h-16 rounded-full flex items-center justify-center mb-5"
+                style="background:rgba(200,169,81,0.2);">
+                <i class="fa-solid fa-fire text-2xl" style="color:var(--gold-dark);"></i>
+            </div>
+            <h3 class="text-2xl mb-2" style="color:var(--green-dark);">Pitta</h3>
+            <p class="text-sm italic mb-3" style="color:var(--gold-dark);">Agni + Jala</p>
+            <p class="text-base" style="color:var(--brown-mid);">The energy of transformation. Governs digestion,
+                metabolism, body temperature, and intellect. When balanced, Pitta brings sharp intelligence and courage.
+            </p>
+        </div>
+        <div class="reveal reveal-delay-3 p-8 rounded-2xl"
+            style="background:linear-gradient(160deg,#E0E8E0,#C8D8C8);border:1px solid var(--green-pale);">
+            <div class="w-16 h-16 rounded-full flex items-center justify-center mb-5"
+                style="background:rgba(125,140,92,0.2);">
+                <i class="fa-solid fa-mountain text-2xl" style="color:var(--green-sage);"></i>
+            </div>
+            <h3 class="text-2xl mb-2" style="color:var(--green-dark);">Kapha</h3>
+            <p class="text-sm italic mb-3" style="color:var(--green-sage);">Prithvi + Jala</p>
+            <p class="text-base" style="color:var(--brown-mid);">The energy of structure. Governs growth, lubrication,
+                immunity, and emotional stability. When balanced, Kapha brings strength, endurance, and calmness.</p>
+        </div>
+    </div>
+    </div>
+    </section>
+
+    <!-- Sacred Herbs -->
+    <section id="herbs" class="section-alt py-24 px-4 md:px-8" style="position:relative;overflow:hidden;">
+        <div class="glow-blob" style="width:400px;height:400px;background:var(--green-light);top:-100px;right:-100px;">
+        </div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-16 reveal">
+                <p class="text-sm tracking-[0.3em] uppercase mb-3" style="color:var(--green-sage);">Nature's Pharmacy
+                </p>
+                <h2 class="text-3xl md:text-5xl mb-6" style="color:var(--green-dark);">Sacred Herbs of Ayurveda</h2>
+                <p class="text-lg max-w-2xl mx-auto" style="color:var(--brown-mid);">
+                    For thousands of years, these divine plants have been the cornerstone of Ayurvedic healing — each
+                    carrying the intelligence of nature.
+                </p>
+            </div>
+            <div id="herbGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- Dosha Quiz -->
+    <section id="quiz" class="py-24 px-4 md:px-8" style="background:var(--cream);position:relative;overflow:hidden;">
+        <div class="glow-blob"
+            style="width:500px;height:500px;background:var(--gold);bottom:-200px;left:-200px;opacity:0.08;"></div>
+        <div class="max-w-3xl mx-auto relative z-10">
+            <div class="text-center mb-12 reveal">
+                <p class="text-sm tracking-[0.3em] uppercase mb-3" style="color:var(--green-sage);">Self-Discovery</p>
+                <h2 class="text-3xl md:text-5xl mb-6" style="color:var(--green-dark);">Dosha Analysis Quiz</h2>
+                <p class="text-lg max-w-xl mx-auto" style="color:var(--brown-mid);">
+                    Answer 12 questions about your body, mind, and habits to discover your dominant dosha and receive
+                    personalized Ayurvedic guidance.
+                </p>
+            </div>
+
+            <!-- Quiz Container -->
+            <div id="quizContainer" class="reveal">
+                <!-- Intro State -->
+                <div id="quizIntro" class="text-center p-10 rounded-2xl"
+                    style="background:white;border:1px solid var(--border);">
+                    <div class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6"
+                        style="background:linear-gradient(135deg,var(--green-pale),var(--cream-dark));">
+                        <i class="fa-solid fa-spa text-3xl" style="color:var(--green-mid);"></i>
+                    </div>
+                    <h3 class="text-2xl mb-4" style="color:var(--green-dark);">Ready to Know Your Prakriti?</h3>
+                    <p class="mb-8" style="color:var(--brown-mid);">Prakriti is your unique constitutional type,
+                        determined at birth. It reveals your physical traits, mental tendencies, and vulnerability to
+                        imbalances. This quiz takes about 3 minutes.</p>
+                    <button onclick="startQuiz()"
+                        class="px-10 py-3 rounded-full text-sm tracking-widest uppercase font-semibold transition-all duration-300 hover:scale-105"
+                        style="background:var(--green-mid);color:white;border:none;cursor:pointer;">
+                        Begin Your Journey
+                    </button>
+                </div>
+
+                <!-- Question State -->
+                <div id="quizQuestions" class="hidden">
+                    <div class="mb-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <span id="quizProgress" class="text-sm font-semibold"
+                                style="color:var(--green-mid);">Question 1 of 12</span>
+                            <span id="quizPercent" class="text-sm" style="color:var(--brown-light);">8%</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full" style="background:var(--cream-dark);">
+                            <div id="quizProgressBar" class="progress-fill h-full rounded-full"
+                                style="background:linear-gradient(90deg,var(--green-mid),var(--gold));width:8%;"></div>
+                        </div>
+                    </div>
+                    <div class="p-8 rounded-2xl" style="background:white;border:1px solid var(--border);">
+                        <h3 id="quizQuestion" class="text-xl md:text-2xl mb-8" style="color:var(--green-dark);"></h3>
+                        <div id="quizOptions" class="flex flex-col gap-4"></div>
+                    </div>
+                </div>
+
+                <!-- Result State -->
+                <div id="quizResult" class="hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Portal -->
+    <section id="research" class="section-dark py-24 px-4 md:px-8" style="position:relative;overflow:hidden;">
+        <div class="glow-blob"
+            style="width:600px;height:600px;background:var(--green-mid);top:-200px;right:-200px;opacity:0.1;"></div>
+        <div class="max-w-5xl mx-auto relative z-10">
+            <div class="text-center mb-12 reveal">
+                <p class="text-sm tracking-[0.3em] uppercase mb-3" style="color:var(--gold);">Evidence-Based Exploration
+                </p>
+                <h2 class="text-3xl md:text-5xl mb-6" style="color:var(--cream);">Research Portal</h2>
+                <p class="text-lg max-w-2xl mx-auto" style="color:rgba(245,239,224,0.6);">
+                    Search thousands of research papers from PubMed and AYUSH-relevant studies. Bridge ancient wisdom
+                    with modern science.
+                </p>
+            </div>
+
+            <!-- Search -->
+            <div class="reveal mb-8">
+                <div class="flex gap-3 mb-4">
+                    <input id="searchInput" type="text" class="search-input flex-1"
+                        placeholder="Search research papers... e.g. ashwagandha stress cortisol"
+                        style="background:rgba(245,239,224,0.08);border-color:rgba(200,169,81,0.3);color:var(--cream);">
+                    <button onclick="searchPapers()" id="searchBtn"
+                        class="px-6 py-3 rounded-xl text-sm tracking-wider uppercase font-semibold transition-all duration-300 hover:scale-105 flex items-center gap-2"
+                        style="background:var(--gold);color:var(--green-deep);border:none;cursor:pointer;white-space:nowrap;">
+                        <i class="fa-solid fa-magnifying-glass"></i> Search
+                    </button>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button class="filter-btn active" data-filter="" onclick="setFilter(this)"
+                        style="color:rgba(245,239,224,0.7);border-color:rgba(200,169,81,0.3);">All Research</button>
+                    <button class="filter-btn" data-filter="ayurveda" onclick="setFilter(this)"
+                        style="color:rgba(245,239,224,0.7);border-color:rgba(200,169,81,0.3);">Ayurveda</button>
+                    <button class="filter-btn" data-filter="yoga" onclick="setFilter(this)"
+                        style="color:rgba(245,239,224,0.7);border-color:rgba(200,169,81,0.3);">Yoga</button>
+                    <button class="filter-btn" data-filter="unani" onclick="setFilter(this)"
+                        style="color:rgba(245,239,224,0.7);border-color:rgba(200,169,81,0.3);">Unani</button>
+                    <button class="filter-btn" data-filter="siddha" onclick="setFilter(this)"
+                        style="color:rgba(245,239,224,0.7);border-color:rgba(200,169,81,0.3);">Siddha</button>
+                    <button class="filter-btn" data-filter="homeopathy" onclick="setFilter(this)"
+                        style="color:rgba(245,239,224,0.7);border-color:rgba(200,169,81,0.3);">Homeopathy</button>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div id="researchResults">
+                <div class="text-center py-16 reveal">
+                    <i class="fa-solid fa-book-open text-4xl mb-4" style="color:rgba(200,169,81,0.3);"></i>
+                    <p class="text-lg" style="color:rgba(245,239,224,0.4);">Enter keywords above to discover research
+                        papers</p>
+                </div>
+            </div>
+
+            <p class="text-center text-xs mt-8" style="color:rgba(245,239,224,0.3);">
+                <i class="fa-solid fa-database mr-1"></i> Powered by PubMed / NCBI E-utilities API — AYUSH system
+                filters applied
+            </p>
+        </div>
+    </section>
+    <!-- Wellness Tracker -->
+
+    <!-- Wellness Tracker -->
+    <section id="tracker" class="py-24 px-4 md:px-8" style="background:var(--cream-dark);">
+
+        <div class="max-w-5xl mx-auto">
+
+            <!-- Heading -->
+
+            <div class="text-center mb-16">
+
+                <p class="text-sm tracking-[0.3em] uppercase mb-3" style="color:var(--green-sage);">
+
+                    Personal Wellness
+
+                </p>
+
+                <h2 class="text-3xl md:text-5xl mb-6" style="color:var(--green-dark);">
+
+                    Ayurvedic Wellness Tracker
+
+                </h2>
+
+                <p class="text-lg max-w-2xl mx-auto" style="color:var(--brown-mid);">
+
+                    Track your sleep and stress daily.
+
+                </p>
+
+            </div>
+
+            <!-- Tracker Cards -->
+
+            <div class="grid md:grid-cols-2 gap-8">
+
+                <!-- Sleep -->
+
+                <div class="p-8 rounded-2xl bg-white shadow">
+
+                    <label class="text-xl font-semibold block mb-5">
+
+                        Sleep Hours
+
+                    </label>
+
+                    <input type="range" min="0" max="12" value="7" id="sleepTracker" class="w-full">
+
+                    <p class="mt-4 text-lg">
+
+                        <span id="sleepValue">7</span> hours
+
+                    </p>
+
+                </div>
+
+                <!-- Stress -->
+
+                <div class="p-8 rounded-2xl bg-white shadow">
+
+                    <label class="text-xl font-semibold block mb-5">
+
+                        Stress Level
+
+                    </label>
+
+                    <input type="range" min="1" max="10" value="5" id="stressTracker" class="w-full">
+
+                    <p class="mt-4 text-lg">
+
+                        Level:
+                        <span id="stressValue">5</span>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Button -->
+
+            <div class="text-center mt-10">
+
+                <button onclick="saveTrackerData()" class="px-8 py-4 rounded-full text-white text-lg"
+                    style="background:var(--green-dark);">
+
+                    Save Today's Data
+
+                </button>
+
+            </div>
+
+            <!-- Wellness Insight -->
+
+            <div id="wellnessInsight" class="hidden mt-12">
+
+                <div class="rounded-[40px] overflow-hidden shadow-2xl">
+
+                    <div class="px-12 py-12" style="
+      background:
+      linear-gradient(
+      90deg,
+      #082005,
+      #0f2b06,
+      #082005
+      );
+      color:#f6f1e7;
+      ">
+
+                        <div class="flex items-center gap-5 mb-8">
+
+                            <div class="w-16 h-16 rounded-full
+          flex items-center justify-center text-3xl" style="
+          background:rgba(212,175,55,0.15);
+          ">
+
+                                ☘️
+
+                            </div>
+
+                            <div>
+
+                                <h3 class="text-4xl font-semibold">
+
+                                    Wellness Insight
+
+                                </h3>
+
+                                <p class="opacity-70 mt-1">
+
+                                    Ayurvedic Daily Analysis
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <p id="insightMessage" class="text-xl leading-10 opacity-90">
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="py-16 px-4 md:px-8" style="background:var(--green-deep);border-top:1px solid rgba(200,169,81,0.15);">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <h3 class="font-display text-2xl mb-4" style="color:var(--gold);">AyurGyan</h3>
+                    <p class="text-base" style="color:rgba(245,239,224,0.5);">Reviving the Gurukul spirit of learning —
+                        where ancient Ayurvedic wisdom meets modern inquiry. A platform for seekers, students, and
+                        scholars.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4" style="color:var(--cream);">Explore</h4>
+                    <div class="flex flex-col gap-2">
+                        <a href="#about" style="color:rgba(245,239,224,0.5);text-decoration:none;"
+                            class="hover:text-white transition-colors">Panchamahabhuta</a>
+                        <a href="#herbs" style="color:rgba(245,239,224,0.5);text-decoration:none;"
+                            class="hover:text-white transition-colors">Sacred Herbs</a>
+                        <a href="#quiz" style="color:rgba(245,239,224,0.5);text-decoration:none;"
+                            class="hover:text-white transition-colors">Dosha Quiz</a>
+                        <a href="#research" style="color:rgba(245,239,224,0.5);text-decoration:none;"
+                            class="hover:text-white transition-colors">Research Portal</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4" style="color:var(--cream);">Classical Texts</h4>
+                    <div class="flex flex-col gap-2" style="color:rgba(245,239,224,0.5);">
+                        <p><i class="fa-solid fa-scroll mr-2" style="color:var(--gold-dark);"></i>Charaka Samhita</p>
+                        <p><i class="fa-solid fa-scroll mr-2" style="color:var(--gold-dark);"></i>Sushruta Samhita</p>
+                        <p><i class="fa-solid fa-scroll mr-2" style="color:var(--gold-dark);"></i>Ashtanga Hridayam</p>
+                        <p><i class="fa-solid fa-scroll mr-2" style="color:var(--gold-dark);"></i>Bhava Prakasha</p>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-8 text-center text-sm"
+                style="border-top:1px solid rgba(200,169,81,0.1);color:rgba(245,239,224,0.3);">
+                AyurGyan — Dedicated to the sages who gifted humanity the science of life.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot -->
+    <button class="chatbot-toggle" id="chatToggle" onclick="toggleChat()" aria-label="Open Ayurvedic chatbot">
+        <i class="fa-solid fa-leaf"></i>
+    </button>
+    <div class="chatbot-panel" id="chatPanel">
+        <div class="p-4 flex items-center justify-between"
+            style="background:linear-gradient(135deg,var(--green-dark),var(--green-deep));">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center"
+                    style="background:rgba(200,169,81,0.2);">
+                    <i class="fa-solid fa-om" style="color:var(--gold);"></i>
+                </div>
+                <div>
+                    <p class="font-semibold text-sm" style="color:var(--cream);">AyurBot</p>
+                    <p class="text-xs" style="color:var(--green-light);">Ayurvedic Guide</p>
+                </div>
+            </div>
+            <button onclick="toggleChat()"
+                style="background:none;border:none;cursor:pointer;color:var(--cream);opacity:0.6;">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="p-3 flex gap-2" style="border-top:1px solid var(--border);">
+            <input id="chatInput" type="text" placeholder="Ask about doshas, herbs, routines..."
+                class="flex-1 px-4 py-2 rounded-xl text-sm"
+                style="border:1px solid var(--border);font-family:'Cormorant Garamond',serif;outline:none;"
+                onkeydown="if(event.key==='Enter')sendChat()">
+            <button onclick="sendChat()" class="px-4 py-2 rounded-xl transition-all duration-200 hover:scale-105"
+                style="background:var(--green-mid);color:white;border:none;cursor:pointer;">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Scroll to Top -->
+    <button id="scrollTop" onclick="window.scrollTo({top:0})" aria-label="Scroll to top">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        /* ============================
+           DATA: Herbs
+           ============================ */
+        const herbs = [
+            {
+                name: "Ashwagandha", sanskrit: "अश्वगंधा", botanical: "Withania somnifera", color: "#5A7A3A", accent: "#8BAA6A",
+                rasa: "Bitter, Astringent", virya: "Heating", vipaka: "Sweet", guna: "Light, Oily",
+                uses: "Adaptogen, reduces stress & anxiety, improves sleep, boosts testosterone, enhances muscle strength, supports nervous system.",
+                dosha: "Balances Vata and Kapha; aggravates Pitta in excess."
+            },
+            {
+                name: "Haridra", sanskrit: "हरिद्रा", botanical: "Curcuma longa", color: "#C8860A", accent: "#E0A830",
+                rasa: "Bitter, Pungent", virya: "Heating", vipaka: "Pungent", guna: "Light, Dry",
+                uses: "Potent anti-inflammatory, antioxidant, supports liver detox, improves digestion, boosts immunity, aids joint health.",
+                dosha: "Balances Kapha and Pitta; aggravates Vata in excess."
+            },
+            {
+                name: "Tulsi", sanskrit: "तुलसी", botanical: "Ocimum sanctum", color: "#3A6B3A", accent: "#5A9A5A",
+                rasa: "Pungent, Bitter", virya: "Heating", vipaka: "Pungent", guna: "Light, Dry",
+                uses: "Holy basil — revered as a sacred plant. Relieves respiratory issues, reduces fever, relieves stress, supports heart health, enhances immunity.",
+                dosha: "Balances Kapha and Vata; mildly aggravates Pitta."
+            },
+            {
+                name: "Brahmi", sanskrit: "ब्राह्मी", botanical: "Bacopa monnieri", color: "#2A5A5A", accent: "#4A8A8A",
+                rasa: "Bitter, Astringent", virya: "Cooling", vipaka: "Sweet", guna: "Light, Oily",
+                uses: "Brain tonic — enhances memory, concentration, and learning. Calms the mind, reduces anxiety, supports neurological health.",
+                dosha: "Balances Vata and Pitta; may aggravate Kapha in excess."
+            },
+            {
+                name: "Neem", sanskrit: "निम्ब", botanical: "Azadirachta indica", color: "#2A5A1A", accent: "#4A8A3A",
+                rasa: "Bitter, Astringent", virya: "Cooling", vipaka: "Pungent", guna: "Light, Dry",
+                uses: "Powerful blood purifier, antimicrobial, anti-parasitic. Excellent for skin disorders, detoxification, wound healing, and oral health.",
+                dosha: "Balances Pitta and Kapha; aggravates Vata in excess."
+            },
+            {
+                name: "Triphala", sanskrit: "त्रिफला", botanical: "Three Fruits", color: "#6A5A2A", accent: "#9A8A4A",
+                rasa: "Astringent, Sour, Sweet", virya: "Heating", vipaka: "Sweet", guna: "Light, Dry",
+                uses: "The king of Ayurvedic formulations — Haritaki, Bibhitaki, Amalaki combined. Gentle detox, supports digestion, rejuvenates tissues, antioxidant.",
+                dosha: "Tridoshic — balances all three doshas."
+            },
+            {
+                name: "Amalaki", sanskrit: "आमलकी", botanical: "Phyllanthus emblica", color: "#4A7A0A", accent: "#6AAA2A",
+                rasa: "All five tastes except salty", virya: "Cooling", vipaka: "Sweet", guna: "Light, Dry",
+                uses: "Richest natural source of Vitamin C. Powerful rasayana (rejuvenator), supports liver, strengthens immune system, improves eyesight, anti-aging.",
+                dosha: "Tridoshic — balances all three doshas, especially Pitta."
+            },
+            {
+                name: "Guduchi", sanskrit: "गुडूची", botanical: "Tinospora cordifolia", color: "#3A6A4A", accent: "#5A9A6A",
+                rasa: "Bitter, Astringent", virya: "Heating", vipaka: "Sweet", guna: "Light, Oily",
+                uses: "Known as Amrita — divine nectar. Immunomodulator, supports liver function, manages chronic fever, anti-arthritic, detoxifies the body.",
+                dosha: "Balances all three doshas, especially Vata and Kapha."
+            }
+        ];
+
+        /* ============================
+           DATA: Quiz Questions
+           ============================ */
+        const quizQuestions = [
+            {
+                q: "How would you describe your body frame?", opts: [
+                    { text: "Thin, light, hard to gain weight", dosha: "Vata" },
+                    { text: "Medium build, muscular, well-proportioned", dosha: "Pitta" },
+                    { text: "Large, sturdy, gains weight easily", dosha: "Kapha" }
+                ]
+            },
+            {
+                q: "What is your skin type like?", opts: [
+                    { text: "Dry, rough, cool to touch, tends to be dull", dosha: "Vata" },
+                    { text: "Warm, reddish, sensitive, prone to inflammation", dosha: "Pitta" },
+                    { text: "Smooth, oily, thick, cool to touch, clear complexion", dosha: "Kapha" }
+                ]
+            },
+            {
+                q: "How would you characterize your hair?", opts: [
+                    { text: "Dry, thin, frizzy, dark but dull", dosha: "Vata" },
+                    { text: "Fine, straight, early graying or thinning", dosha: "Pitta" },
+                    { text: "Thick, oily, lustrous, wavy or curly", dosha: "Kapha" }
+                ]
+            },
+            {
+                q: "How is your digestion typically?", opts: [
+                    { text: "Irregular — sometimes great, sometimes poor", dosha: "Vata" },
+                    { text: "Strong and quick — uncomfortable if meals are skipped", dosha: "Pitta" },
+                    { text: "Slow and steady — can easily skip meals without discomfort", dosha: "Kapha" }
+                ]
+            },
+            {
+                q: "How would you describe your appetite?", opts: [
+                    { text: "Varies from day to day, often forget to eat", dosha: "Vata" },
+                    { text: "Sharp, intense — hunger is hard to ignore", dosha: "Pitta" },
+                    { text: "Moderate but steady — can eat lightly for long periods", dosha: "Kapha" }
+                ]
+            },
+            {
+                q: "What is your sleep pattern?", opts: [
+                    { text: "Light sleeper, tend to wake up, difficulty falling asleep", dosha: "Vata" },
+                    { text: "Moderate, fall asleep easily but may wake with thoughts", dosha: "Pitta" },
+                    { text: "Deep and long — hard to wake up, love sleeping", dosha: "Kapha" }
+                ]
+            },
+            {
+                q: "How do you respond to temperature?", opts: [
+                    { text: "I dislike cold and wind, love warmth", dosha: "Vata" },
+                    { text: "I dislike heat, prefer cool environments", dosha: "Pitta" },
+                    { text: "I dislike cold and damp, love warm and dry", dosha: "Kapha" }
+                ]
+            },
+            {
+                q: "How do you react under stress?", opts: [
+                    { text: "Anxious, worried, fearful, restless", dosha: "Vata" },
+                    { text: "Irritated, angry, critical, impatient", dosha: "Pitta" },
+                    { text: "Withdrawn, lethargic, stubborn, in denial", dosha: "Kapha" }
+                ]
+            },
+            {
+                q: "What describes your energy pattern?", opts: [
+                    { text: "Comes in bursts — high then suddenly exhausted", dosha: "Vata" },
+                    { text: "Focused and driven — sustained but intense", dosha: "Pitta" },
+                    { text: "Steady and enduring — slow starter but long-lasting", dosha: "Kapha" }
+                ]
+            },
+            {
+                q: "How do you typically move and speak?", opts: [
+                    { text: "Quick, fast-paced, restless, talkative", dosha: "Vata" },
+                    { text: "Moderate pace, purposeful, articulate, sharp", dosha: "Pitta" },
+                    { text: "Slow, graceful, measured, calm speech", dosha: "Kapha" }
+                ]
+            },
+            {
+                q: "What is your learning style?", opts: [
+                    { text: "Quick to learn, quick to forget, loves variety", dosha: "Vata" },
+                    { text: "Sharp, focused, competitive learner, good at analysis", dosha: "Pitta" },
+                    { text: "Slow to learn but never forgets, methodical", dosha: "Kapha" }
+                ]
+            },
+            {
+                q: "What best describes your emotional nature?", opts: [
+                    { text: "Enthusiastic, creative, changeable, easily excited", dosha: "Vata" },
+                    { text: "Passionate, ambitious, intense, determined", dosha: "Pitta" },
+                    { text: "Calm, loving, loyal, forgiving, content", dosha: "Kapha" }
+                ]
+            }
+        ];
+
+        /* ============================
+           DATA: Dosha Results
+           ============================ */
+        const doshaResults = {
+            Vata: {
+                title: "Vata Prakriti", element: "Air + Ether", season: "Autumn / Early Winter",
+                color: "#7DAA5C", icon: "fa-wind",
+                desc: "You are a Vata-dominant individual — creative, enthusiastic, and quick-minded. Your energy is like the wind: mobile, subtle, and ever-changing. You likely have a slender build, dry skin, and an active, restless mind. When in balance, you are the most creative and inspired of all dosha types.",
+                diet: "Warm, nourishing, grounding foods. Favor cooked grains (rice, oats), root vegetables, ghee, sesame oil, warm milk, sweet fruits. Avoid raw foods, cold drinks, and dry snacks.",
+                lifestyle: "Maintain a consistent daily routine. Prioritize 7-8 hours of sleep. Practice gentle, grounding exercises like yoga and walking. Oil massage (Abhyanga) with warm sesame oil daily. Avoid overstimulation.",
+                herbs: "Ashwagandha (calms Vata), Shatavari (nourishing), Triphala (gentle digestion), Ginger (kindles digestive fire)."
+            },
+            Pitta: {
+                title: "Pitta Prakriti", element: "Fire + Water", season: "Late Spring / Summer",
+                color: "#C8860A", icon: "fa-fire",
+                desc: "You are a Pitta-dominant individual — intelligent, focused, and determined. Your energy is like fire: sharp, penetrating, and transformative. You likely have a medium, athletic build, warm body temperature, and a strong intellect. When in balance, you are a natural leader with razor-sharp clarity.",
+                diet: "Cooling, refreshing foods. Favor sweet fruits (grapes, melons), leafy greens, coconut, mint, coriander, fennel. Avoid spicy food, sour fruits, fermented foods, and excess salt.",
+                lifestyle: "Avoid excessive heat and direct sunlight. Practice activities that are fun and non-competitive. Swimming and moonlit walks are ideal. Coconut oil massage (Abhyanga) is soothing. Cultivate patience and compassion.",
+                herbs: "Amalaki (cools Pitta), Brahmi (calms mind), Shatavari (cooling), Sandalwood (soothing), Guduchi (balances all doshas)."
+            },
+            Kapha: {
+                title: "Kapha Prakriti", element: "Earth + Water", season: "Late Winter / Spring",
+                color: "#5A8A4A", icon: "fa-mountain",
+                desc: "You are a Kapha-dominant individual — calm, steady, and nurturing. Your energy is like the earth: stable, grounded, and enduring. You likely have a solid build, smooth skin, and a composed demeanor. When in balance, you are the most resilient, loving, and emotionally stable of all dosha types.",
+                diet: "Light, warm, stimulating foods. Favor bitter, pungent, and astringent tastes. Include steamed vegetables, legumes, honey, ginger, black pepper, barley. Avoid heavy, oily, sweet, and cold foods.",
+                lifestyle: "Seek variety and stimulation in daily life. Wake up early (before 6 AM). Vigorous exercise is essential — running, cycling, aerobics. Dry brush massage (Garshana) before bathing. Avoid sleeping in during the day.",
+                herbs: "Trikatu (ginger, black pepper, long pepper — ignites Kapha), Guggulu (reduces heaviness), Punarnava (reduces water retention), Turmeric (cleansing)."
+            }
+        };
+
+        /* ============================
+           DATA: Chatbot Responses
+           ============================ */
+        const chatResponses = [
+            {
+                patterns: ["hello", "hi", "hey", "namaste", "namaskar", "hola"],
+                response: "Namaste! Welcome to AyurGyan. I am your Ayurvedic guide. You can ask me about doshas (Vata, Pitta, Kapha), sacred herbs, daily routines (Dinacharya), diet principles, Panchakarma, or any aspect of Ayurveda. What would you like to explore?"
+            },
+            {
+                patterns: ["vata", "wind", "air element"],
+                response: "Vata (वात) is the energy of movement, composed of Air and Ether. It governs breathing, circulation, nervous impulses, and the flow of thoughts. Vata types are typically thin, creative, quick-thinking, and enthusiastic. When imbalanced: anxiety, insomnia, dry skin, constipation, and restlessness. Balancing practices include warm oil massage, warm nourishing foods, consistent routine, and grounding activities."
+            },
+            {
+                patterns: ["pitta", "fire", "bile"],
+                response: "Pitta (पित्त) is the energy of transformation, composed of Fire and Water. It governs digestion, metabolism, body temperature, and intellect. Pitta types are typically medium-built, sharp-minded, ambitious, and focused. When imbalanced: anger, inflammation, acid reflux, skin rashes, and judgmental thinking. Balancing practices include cooling foods, avoiding excessive heat, coconut oil massage, and cultivating patience."
+            },
+            {
+                patterns: ["kapha", "earth", "water element", "phlegm"],
+                response: "Kapha (कफ) is the energy of structure, composed of Earth and Water. It governs growth, lubrication, immunity, and emotional stability. Kapha types are typically well-built, calm, loyal, and strong. When imbalanced: weight gain, lethargy, excess mucus, attachment, and resistance to change. Balancing practices include vigorous exercise, light stimulating foods, dry massage, and seeking variety in routine."
+            },
+            {
+                patterns: ["dosha", "prakriti", "constitution", "body type", "what is my"],
+                response: "The three Doshas — Vata, Pitta, and Kapha — are the fundamental bio-energies in Ayurveda. Every person has a unique combination (Prakriti) determined at conception. Understanding your Prakriti reveals your ideal diet, lifestyle, herbs, and preventive measures. I recommend taking our Dosha Quiz (scroll to the Quiz section) for a personalized analysis!"
+            },
+            {
+                patterns: ["ashwagandha", "withania", "winter cherry"],
+                response: "Ashwagandha (अश्वगंधा) — Withania somnifera — is one of the most revered herbs in Ayurveda, classified as a Rasayana (rejuvenator). It is a powerful adaptogen that helps the body manage stress, reduces cortisol, improves sleep quality, enhances muscle strength and recovery, boosts testosterone, and supports thyroid function. Best taken with warm milk at bedtime. Contraindicated in acute illness and excess Pitta conditions."
+            },
+            {
+                patterns: ["turmeric", "haridra", "curcumin", "haldi"],
+                response: "Haridra (हरिद्रा) — Turmeric — is called 'the golden goddess of Ayurveda.' Its active compound curcumin has over 10,000 published research papers. Benefits: potent anti-inflammatory, antioxidant, supports liver detoxification, improves digestive function, promotes healthy skin, supports cardiovascular health, and enhances brain function. Always take with black pepper (piperine) to increase absorption by 2000%. Best consumed as warm golden milk."
+            },
+            {
+                patterns: ["tulsi", "holy basil", "ocimum"],
+                response: "Tulsi (तुलसी) — Ocimum sanctum — is considered the most sacred plant in India, known as 'The Incomparable One.' It is an adaptogen that reduces stress, supports respiratory health (excellent for colds, coughs, asthma), boosts immunity, regulates blood sugar, protects against radiation damage, and has potent antimicrobial properties. Drinking Tulsi tea daily is a time-honored Ayurvedic practice for overall wellness."
+            },
+            {
+                patterns: ["brahmi", "bacopa", "brain tonic"],
+                response: "Brahmi (ब्राह्मी) — Bacopa monnieri — is the premier brain tonic of Ayurveda. It enhances memory consolidation, learning ability, and concentration. Clinical studies show it improves cognitive function, reduces ADHD symptoms, alleviates anxiety and depression, and protects against neurodegenerative diseases. Named after Brahma (the creator), it is said to open the crown chakra. Take as a powder with ghee or as a decoction."
+            },
+            {
+                patterns: ["neem", "nimba", "blood purifier"],
+                response: "Neem (निम्ब) — Azadirachta indica — is called 'Sarva Roga Nivarini' (the curer of all ailments). It is one of the most powerful blood purifiers and antimicrobials in nature. Benefits: treats skin disorders (acne, eczema, psoriasis), detoxifies the liver, supports oral health, has antimalarial properties, controls blood sugar, and is used in organic agriculture. Neem twigs were traditionally used for brushing teeth."
+            },
+            {
+                patterns: ["triphala", "three fruits"],
+                response: "Triphala (त्रिफला) — meaning 'three fruits' — is the most famous Ayurvedic formulation, consisting of Amalaki (Emblica officinalis), Bibhitaki (Terminalia bellirica), and Haritaki (Terminalia chebula). It is a gentle yet powerful detoxifier that supports digestion, regulates bowel movements, rejuvenates all tissues (Dhatus), has antioxidant properties, and is safe for long-term use. The Charaka Samhita says: 'One who takes Triphala daily lives beyond 100 years.'"
+            },
+            {
+                patterns: ["amalaki", "amla", "indian gooseberry", "emblica"],
+                response: "Amalaki (आमलकी) — Indian Gooseberry — is the highest natural source of Vitamin C (each fruit contains 20x the Vitamin C of an orange). It is a supreme Rasayana (rejuvenator) that nourishes all seven Dhatus. Benefits: powerful antioxidant, supports liver function, improves eyesight, strengthens hair and nails, enhances fertility, and balances all three doshas. Used in the classical formulation Chyawanprash."
+            },
+            {
+                patterns: ["guduchi", "giloy", "amrita", "tinospora"],
+                response: "Guduchi (गुडूची) — Tinospora cordifolia — is called 'Amrita' (divine nectar) in Ayurveda, so profound are its healing properties. It is a powerful immunomodulator, recommended by AYUSH for COVID-19 prevention. Benefits: boosts immunity, supports liver, manages chronic fever (especially dengue), reduces joint inflammation (arthritis), has anti-diabetic properties, and is excellent for skin disorders. The stem is the medicinally used part."
+            },
+            {
+                patterns: ["diet", "food", "eat", "nutrition", "ahara"],
+                response: "Ayurvedic diet (Ahara) is deeply personalized based on your Prakriti. Key principles:\n\n1. Eat according to your dosha type\n2. Include all six tastes (Shadrasa) in every meal\n3. Eat your largest meal at midday when Agni is strongest\n4. Avoid ice-cold drinks (extinguishes digestive fire)\n5. Eat in a calm, settled atmosphere\n6. Never eat when emotional or distracted\n7. Honor the Ayurvedic rule: fill stomach 1/3 food, 1/3 water, 1/3 empty\n8. Favor fresh, seasonal, local foods"
+            },
+            {
+                patterns: ["dinacharya", "routine", "daily", "morning", "lifestyle"],
+                response: "Dinacharya (दिनचर्या) — the ideal daily routine in Ayurveda:\n\n1. Wake before sunrise (Brahma Muhurta, ~90 min before)\n2. Evacuate bowels naturally\n3. Brush with neem twig or herbal toothpowder\n4. Tongue scraping (Jihva Nirlekhana)\n5. Oil pulling with sesame/coconut oil\n6. Abhyanga (self oil massage)\n7. Warm water bath\n8. Yoga, Pranayama, Meditation\n9. Breakfast after sunrise\n10. Largest meal at noon\n11. Light dinner before sunset\n12. Gentle walk after meals\n13. Sleep by 10 PM\n\nConsistency is the key to health."
+            },
+            {
+                patterns: ["panchakarma", "detox", "cleansing", "purification", "shodhana"],
+                response: "Panchakarma (पंचकर्म) — the five purification therapies — is Ayurveda's premier detoxification program:\n\n1. Vamana — therapeutic emesis (Kapha disorders)\n2. Virechana — purgation therapy (Pitta disorders)\n3. Basti — medicated enema (Vata disorders; called 'half the treatment of Ayurveda')\n4. Nasya — nasal administration (head/neck disorders)\n5. Raktamokshana — bloodletting (skin/blood disorders)\n\nIt is always preceded by Snehana (oil therapy) and Swedana (sweating therapy) to mobilize toxins (Ama). Typically done over 7-21 days under expert supervision."
+            },
+            {
+                patterns: ["what is ayurveda", "ayurveda meaning", "origin", "history", "ancient"],
+                response: "Ayurveda (आयुर्वेद) — 'the science of life' — is the world's oldest continuously practiced medical system, originating in India over 5,000 years ago. The word comes from Ayus (life) + Veda (knowledge). Its principal texts are the Charaka Samhita (internal medicine), Sushruta Samhita (surgery — the world's first surgical textbook), and Ashtanga Hridayam (comprehensive compendium by Vagbhata). Ayurveda views health as a balance between body (Sharira), mind (Manas), and consciousness (Atma) — a truly holistic system."
+            },
+            {
+                patterns: ["yoga", "asana", "pranayama", "meditation", "dhyana"],
+                response: "Yoga and Ayurveda are sister sciences — Ayurveda is the healing branch, Yoga is the spiritual branch. Together they form a complete system for health and self-realization. In Ayurveda, Yoga is prescribed based on dosha:\n\nVata: Slow, grounding poses (Tadasana, Vrksasana, Savasana), gentle Pranayama (Nadi Shodhana)\n\nPitta: Cooling, relaxing poses (Chandra Namaskar, forward bends), calming Pranayama (Shitali)\n\nKapha: Stimulating, heating poses (Surya Namaskar, backbends, inversions), vigorous Pranayama (Kapalabhati, Bhastrika)"
+            },
+            {
+                patterns: ["sleep", "insomnia", "nidra", "rest", "tired"],
+                response: "Ayurveda considers sleep (Nidra) one of the three pillars of life (Trayopastambha), alongside diet and Brahmacharya. Guidelines:\n\nVata insomnia: Warm milk with nutmeg and ghee before bed; Abhyanga with warm sesame oil; avoid screens at night.\n\nPitta insomnia: Cool room; coconut oil foot massage; Brahmi tea; avoid heated arguments before sleep.\n\nKapha excess sleep: Wake before 6 AM; avoid daytime sleeping; vigorous morning exercise; light dinner.\n\nGeneral rule: Sleep during Kapha time (10 PM - 6 AM) for deepest rest."
+            },
+            {
+                patterns: ["ama", "toxin", "toxins", "digestive fire", "agni", "metabolism"],
+                response: "Ama (आम) — undigested metabolic waste — is considered the root cause of most diseases in Ayurveda. It forms when Agni (digestive fire) is weak. Signs of Ama: white coating on tongue, bad breath, sluggish digestion, body aches, fatigue, foggy mind.\n\nTo remove Ama:\n1. Fast briefly or eat light (khichdi diet)\n2. Drink warm water with ginger and lemon\n3. Take Triphala before bed\n4. Practice daily Abhyanga\n5. Do Panchakarma under guidance\n6. Eat only when truly hungry\n7. Avoid incompatible food combinations (Viruddha Ahara)"
+            },
+            {
+                patterns: ["thank", "thanks", "thank you", "dhanyavad", "grateful"],
+                response: "Dhanyavad! It is a joy to share this ancient wisdom with you. The sages said: 'When the student is ready, the teacher appears.' Your curiosity is the first step toward transformation. Feel free to ask anything else about Ayurveda. Hari Om."
+            },
+            {
+                patterns: ["rasayana", "rejuvenation", "anti-aging", "longevity", "ayurvedic anti aging"],
+                response: "Rasayana (रसायन) is the Ayurvedic science of rejuvenation and longevity. It aims to nourish all seven Dhatus (tissues), enhance Ojas (vital essence), and promote a long, healthy life. Key Rasayana herbs: Amalaki, Ashwagandha, Shatavari, Guduchi, Haritaki. The Chyawanprash formulation is the most famous Rasayana. Rasayana therapy includes Achara Rasayana (behavioral rejuvenation) — truthfulness, non-violence, compassion, and calmness — which is considered more powerful than herbal Rasayana."
+            },
+            {
+                patterns: ["oil", "massage", "abhyanga", "sesame", "coconut oil"],
+                response: "Abhyanga (अभ्यंग) — daily self-oil massage — is one of the most important Ayurvedic practices. It nourishes the skin, calms the nervous system, improves circulation, removes Ama, and promotes longevity.\n\nOil selection by dosha:\nVata: Warm sesame oil (heaviest, most grounding)\nPitta: Coconut oil or sunflower oil (cooling)\nKapha: Dry brush (Garshana) or light mustard oil (stimulating)\n\nApply before bathing, in long strokes toward the heart. Let it absorb for 15-20 minutes. The Charaka Samhita says daily Abhyanga 'ward off old age and exertion.'"
+            }
+        ];
+
+        /* ============================
+           PARTICLE SYSTEM (Hero)
+           ============================ */
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let leaves = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function createLeaf() {
+            const colors = ['rgba(168,184,140,', 'rgba(125,140,92,', 'rgba(200,169,81,', 'rgba(212,223,192,', 'rgba(160,180,120,'];
+            return {
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height - canvas.height,
+                size: Math.random() * 8 + 4,
+                rotation: Math.random() * Math.PI * 2,
+                rotSpeed: (Math.random() - 0.5) * 0.02,
+                fallSpeed: Math.random() * 0.5 + 0.2,
+                swaySpeed: Math.random() * 0.01 + 0.005,
+                swayAmp: Math.random() * 30 + 10,
+                phase: Math.random() * Math.PI * 2,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                opacity: Math.random() * 0.4 + 0.1
+            };
+        }
+
+        for (let i = 0; i < 35; i++) {
+            const l = createLeaf();
+            l.y = Math.random() * canvas.height;
+            leaves.push(l);
+        }
+
+        function drawLeaf(l) {
+            ctx.save();
+            ctx.globalAlpha = l.opacity;
+            ctx.translate(l.x, l.y);
+            ctx.rotate(l.rotation);
+            ctx.beginPath();
+            ctx.moveTo(0, -l.size);
+            ctx.bezierCurveTo(l.size * 0.6, -l.size * 0.3, l.size * 0.6, l.size * 0.3, 0, l.size);
+            ctx.bezierCurveTo(-l.size * 0.6, l.size * 0.3, -l.size * 0.6, -l.size * 0.3, 0, -l.size);
+            ctx.fillStyle = l.color + l.opacity + ')';
+            ctx.fill();
+            /* Leaf vein */
+            ctx.beginPath();
+            ctx.moveTo(0, -l.size * 0.8);
+            ctx.lineTo(0, l.size * 0.8);
+            ctx.strokeStyle = l.color + (l.opacity * 0.5) + ')';
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const time = Date.now() * 0.001;
+            leaves.forEach(l => {
+                l.y += l.fallSpeed;
+                l.x += Math.sin(time * l.swaySpeed * 100 + l.phase) * 0.5;
+                l.rotation += l.rotSpeed;
+                drawLeaf(l);
+                if (l.y > canvas.height + 20) {
+                    l.y = -20;
+                    l.x = Math.random() * canvas.width;
+                }
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        /* ============================
+           SCROLL EFFECTS
+           ============================ */
+        const nav = document.getElementById('mainNav');
+        const scrollTopBtn = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', () => {
+            const sy = window.scrollY;
+            nav.classList.toggle('scrolled', sy > 80);
+            scrollTopBtn.classList.toggle('visible', sy > 600);
+
+            /* Active nav link */
+            const sections = ['about', 'herbs', 'quiz', 'research'];
+            let current = '';
+            sections.forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.offsetTop - 200 <= sy) current = id;
+            });
+            document.querySelectorAll('nav a[href^="#"]').forEach(a => {
+                a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+            });
+        });
+
+        /* Reveal on scroll */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        /* ============================
+           MOBILE MENU
+           ============================ */
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.remove('hidden');
+        });
+        document.getElementById('mobileMenuClose').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.add('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(a => {
+            a.addEventListener('click', () => document.getElementById('mobileMenu').classList.add('hidden'));
+        });
+
+        /* ============================
+           RENDER HERBS
+           ============================ */
+        function renderHerbs() {
+            const grid = document.getElementById('herbGrid');
+            grid.innerHTML = herbs.map((h, i) => `
+    <div class="herb-card reveal reveal-delay-${(i % 4) + 1}" style="box-shadow:0 4px 15px rgba(44,24,16,0.08);">
+      <div class="herb-bg" style="background:linear-gradient(135deg,${h.color},${h.accent});position:relative;">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+          <i class="fa-solid fa-leaf" style="font-size:4rem;color:rgba(255,255,255,0.15);"></i>
+        </div>
+        <div style="position:absolute;top:1rem;left:1rem;background:rgba(255,255,255,0.2);backdrop-filter:blur(8px);padding:0.25rem 0.75rem;border-radius:20px;">
+          <span class="text-xs font-semibold" style="color:white;">${h.sanskrit}</span>
+        </div>
+        <div class="herb-overlay">
+          <p class="text-sm text-white leading-relaxed">${h.uses}</p>
+        </div>
+      </div>
+      <div class="herb-info">
+        <h4 class="text-lg font-semibold mb-0.5" style="color:var(--green-dark);">${h.name}</h4>
+        <p class="text-xs italic mb-3" style="color:var(--brown-light);">${h.botanical}</p>
+        <div class="grid grid-cols-2 gap-2 text-xs" style="color:var(--brown-mid);">
+          <p><span style="color:var(--green-sage);font-weight:600;">Rasa:</span> ${h.rasa}</p>
+          <p><span style="color:var(--green-sage);font-weight:600;">Virya:</span> ${h.virya}</p>
+          <p><span style="color:var(--green-sage);font-weight:600;">Vipaka:</span> ${h.vipaka}</p>
+          <p><span style="color:var(--green-sage);font-weight:600;">Guna:</span> ${h.guna}</p>
+        </div>
+        <p class="text-xs mt-3 pt-3" style="border-top:1px solid var(--cream-dark);color:var(--brown-light);">
+          <i class="fa-solid fa-yin-yang mr-1" style="color:var(--green-sage);"></i>${h.dosha}
+        </p>
+      </div>
+    </div>
+  `).join('');
+            /* Re-observe new reveal elements */
+            grid.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+        renderHerbs();
+
+        /* ============================
+           DOSHA QUIZ LOGIC
+           ============================ */
+        let quizState = { current: 0, scores: { Vata: 0, Pitta: 0, Kapha: 0 }, answers: [] };
+
+        function startQuiz() {
+            quizState = { current: 0, scores: { Vata: 0, Pitta: 0, Kapha: 0 }, answers: [] };
+            document.getElementById('quizIntro').classList.add('hidden');
+            document.getElementById('quizQuestions').classList.remove('hidden');
+            document.getElementById('quizResult').classList.add('hidden');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const idx = quizState.current;
+            const q = quizQuestions[idx];
+            const total = quizQuestions.length;
+            const pct = Math.round(((idx + 1) / total) * 100);
+
+            document.getElementById('quizProgress').textContent = `Question ${idx + 1} of ${total}`;
+            document.getElementById('quizPercent').textContent = `${pct}%`;
+            document.getElementById('quizProgressBar').style.width = `${pct}%`;
+            document.getElementById('quizQuestion').textContent = q.q;
+
+            const optsDiv = document.getElementById('quizOptions');
+            optsDiv.innerHTML = q.opts.map((o, i) => `
+    <div class="quiz-option" onclick="selectAnswer(${i},'${o.dosha}')" role="button" tabindex="0"
+      onkeydown="if(event.key==='Enter')selectAnswer(${i},'${o.dosha}')">
+      <span class="text-sm font-semibold mr-2" style="color:var(--green-sage);">${String.fromCharCode(65 + i)}.</span>
+      <span>${o.text}</span>
+    </div>
+  `).join('');
+        }
+
+        function selectAnswer(idx, dosha) {
+            quizState.scores[dosha]++;
+            quizState.answers.push(dosha);
+
+            document.querySelectorAll('.quiz-option').forEach((el, i) => {
+                el.classList.toggle('selected', i === idx);
+                el.style.pointerEvents = 'none';
+            });
+
+            setTimeout(() => {
+                quizState.current++;
+                if (quizState.current < quizQuestions.length) {
+                    renderQuestion();
+                } else {
+                    showResult();
+                }
+            }, 400);
+        }
+
+        function showResult() {
+            document.getElementById('quizQuestions').classList.add('hidden');
+            const resultDiv = document.getElementById('quizResult');
+            resultDiv.classList.remove('hidden');
+
+            const s = quizState.scores;
+            const total = quizQuestions.length;
+            const vPct = Math.round((s.Vata / total) * 100);
+            const pPct = Math.round((s.Pitta / total) * 100);
+            const kPct = Math.round((s.Kapha / total) * 100);
+
+            let dominant = 'Vata';
+            if (s.Pitta >= s.Vata && s.Pitta >= s.Kapha) dominant = 'Pitta';
+            if (s.Kapha > s.Vata && s.Kapha > s.Pitta) dominant = 'Kapha';
+
+            /* Check for dual-dosha */
+            let prakritiLabel = doshaResults[dominant].title;
+            const sorted = Object.entries(s).sort((a, b) => b[1] - a[1]);
+            if (sorted[0][1] === sorted[1][1]) {
+                prakritiLabel = sorted[0][0] + '-' + sorted[1][0] + ' Prakriti (Dual Dosha)';
+            }
+
+            const r = doshaResults[dominant];
+
+            resultDiv.innerHTML = `
+    <div class="p-8 md:p-10 rounded-2xl" style="background:white;border:1px solid var(--border);">
+      <div class="text-center mb-8">
+        <div class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4" style="background:${r.color}20;">
+          <i class="fa-solid ${r.icon} text-3xl" style="color:${r.color};"></i>
+        </div>
+        <p class="text-sm tracking-widest uppercase mb-2" style="color:var(--green-sage);">Your Prakriti</p>
+        <h3 class="text-3xl md:text-4xl mb-1" style="color:var(--green-dark);">${prakritiLabel}</h3>
+        <p class="text-sm" style="color:var(--brown-light);">Element: ${r.element} &middot; Season: ${r.season}</p>
+      </div>
+
+      <!-- Dosha Bars -->
+      <div class="mb-8 space-y-3">
+        <div>
+          <div class="flex justify-between text-sm mb-1"><span style="color:var(--brown-mid);"><i class="fa-solid fa-wind mr-1"></i>Vata</span><span class="font-semibold" style="color:var(--green-mid);">${vPct}%</span></div>
+          <div class="dosha-bar"><div class="dosha-bar-fill" data-width="${vPct}" style="background:linear-gradient(90deg,#A8B88C,#7D8C5C);"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm mb-1"><span style="color:var(--brown-mid);"><i class="fa-solid fa-fire mr-1"></i>Pitta</span><span class="font-semibold" style="color:var(--gold-dark);">${pPct}%</span></div>
+          <div class="dosha-bar"><div class="dosha-bar-fill" data-width="${pPct}" style="background:linear-gradient(90deg,#E0C878,#C8A951);"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm mb-1"><span style="color:var(--brown-mid);"><i class="fa-solid fa-mountain mr-1"></i>Kapha</span><span class="font-semibold" style="color:#5A8A4A;">${kPct}%</span></div>
+          <div class="dosha-bar"><div class="dosha-bar-fill" data-width="${kPct}" style="background:linear-gradient(90deg,#8ABB7A,#5A8A4A);"></div></div>
+        </div>
+      </div>
+
+      <p class="text-base mb-8 leading-relaxed" style="color:var(--brown-mid);">${r.desc}</p>
+
+      <div class="grid md:grid-cols-3 gap-4 mb-8">
+        <div class="p-4 rounded-xl" style="background:var(--cream);">
+          <h4 class="text-sm font-semibold mb-2" style="color:var(--green-dark);"><i class="fa-solid fa-utensils mr-1"></i> Diet</h4>
+          <p class="text-sm leading-relaxed" style="color:var(--brown-mid);">${r.diet}</p>
+        </div>
+        <div class="p-4 rounded-xl" style="background:var(--cream);">
+          <h4 class="text-sm font-semibold mb-2" style="color:var(--green-dark);"><i class="fa-solid fa-person-walking mr-1"></i> Lifestyle</h4>
+          <p class="text-sm leading-relaxed" style="color:var(--brown-mid);">${r.lifestyle}</p>
+        </div>
+        <div class="p-4 rounded-xl" style="background:var(--cream);">
+          <h4 class="text-sm font-semibold mb-2" style="color:var(--green-dark);"><i class="fa-solid fa-seedling mr-1"></i> Herbs</h4>
+          <p class="text-sm leading-relaxed" style="color:var(--brown-mid);">${r.herbs}</p>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <button onclick="startQuiz()" class="px-8 py-3 rounded-full text-sm tracking-widest uppercase font-semibold transition-all duration-300 hover:scale-105"
+          style="background:var(--green-mid);color:white;border:none;cursor:pointer;">
+          Retake Quiz
+        </button>
+      </div>
+    </div>
+  `;
+
+            /* Animate bars */
+            setTimeout(() => {
+                resultDiv.querySelectorAll('.dosha-bar-fill').forEach(bar => {
+                    bar.style.width = bar.dataset.width + '%';
+                });
+            }, 100);
+        }
+
+        /* ============================
+           RESEARCH PORTAL (PubMed API)
+           ============================ */
+        let activeFilter = '';
+
+        function setFilter(btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('active');
+                b.style.background = 'transparent';
+                b.style.color = 'rgba(245,239,224,0.7)';
+            });
+            btn.classList.add('active');
+            btn.style.background = 'var(--green-mid)';
+            btn.style.color = 'white';
+            activeFilter = btn.dataset.filter;
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3500);
+        }
+
+        async function searchPapers() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (!query) { showToast('Please enter search keywords.'); return; }
+
+            const resultsDiv = document.getElementById('researchResults');
+            const btn = document.getElementById('searchBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Searching...';
+
+            resultsDiv.innerHTML = `
+    <div class="flex items-center justify-center py-16 gap-3">
+      <i class="fa-solid fa-spinner fa-spin text-2xl" style="color:var(--gold);"></i>
+      <span style="color:rgba(245,239,224,0.6);">Searching PubMed for relevant papers...</span>
+    </div>`;
+
+            let searchTerm = query;
+            if (activeFilter) searchTerm += ` AND ${activeFilter}[Title/Abstract]`;
+
+            try {
+                /* Step 1: Search for IDs */
+                const searchUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=${encodeURIComponent(searchTerm)}&retmax=15&retmode=json&sort=relevance`;
+                const searchRes = await fetch(searchUrl);
+                const searchData = await searchRes.json();
+                const ids = searchData.esearchresult?.idlist || [];
+
+                if (ids.length === 0) {
+                    resultsDiv.innerHTML = `
+        <div class="text-center py-16">
+          <i class="fa-solid fa-search text-4xl mb-4" style="color:rgba(200,169,81,0.3);"></i>
+          <p class="text-lg mb-2" style="color:rgba(245,239,224,0.6);">No papers found for "${query}"</p>
+          <p class="text-sm" style="color:rgba(245,239,224,0.3);">Try different keywords or remove the AYUSH filter</p>
+        </div>`;
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i> Search';
+                    return;
+                }
+
+                /* Step 2: Get summaries */
+                const summaryUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=${ids.join(',')}&retmode=json`;
+                const sumRes = await fetch(summaryUrl);
+                const sumData = await sumRes.json();
+                const papers = ids.map(id => sumData.result?.[id]).filter(Boolean);
+
+                resultsDiv.innerHTML = `
+      <p class="text-sm mb-6" style="color:rgba(245,239,224,0.5);">
+        Found ${searchData.esearchresult.count.toLocaleString()} results — showing top ${papers.length}
+        ${activeFilter ? ` (filtered by: ${activeFilter})` : ''}
+      </p>
+      <div class="space-y-4">
+        ${papers.map(p => {
+                    const authors = p.authors ? p.authors.map(a => a.name).slice(0, 3).join(', ') + (p.authors.length > 3 ? ' et al.' : '') : 'Unknown authors';
+                    const journal = p.source || '';
+                    const year = p.pubdate ? p.pubdate.split(' ')[0] : '';
+                    const pmid = p.uid;
+                    return `
+            <a href="https://pubmed.ncbi.nlm.nih.gov/${pmid}/" target="_blank" rel="noopener" class="paper-card block" style="text-decoration:none;color:inherit;border-left-color:var(--gold);">
+              <h4 class="text-base font-semibold mb-2 leading-snug" style="color:var(--cream);">${p.title || 'Untitled'}</h4>
+              <p class="text-sm mb-1" style="color:rgba(245,239,224,0.5);">${authors}</p>
+              <p class="text-xs" style="color:rgba(245,239,224,0.35);"><i class="fa-solid fa-book-medical mr-1"></i>${journal} &middot; ${year} &middot; PMID: ${pmid}</p>
+            </a>`;
+                }).join('')}
+      </div>`;
+
+            } catch (err) {
+                resultsDiv.innerHTML = `
+      <div class="text-center py-16">
+        <i class="fa-solid fa-triangle-exclamation text-4xl mb-4" style="color:rgba(200,169,81,0.4);"></i>
+        <p class="text-lg mb-2" style="color:rgba(245,239,224,0.6);">Unable to fetch results</p>
+        <p class="text-sm" style="color:rgba(245,239,224,0.3);">Please check your connection and try again. The PubMed API may be temporarily unavailable.</p>
+      </div>`;
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i> Search';
+        }
+
+        /* Enter key for search */
+        document.getElementById('searchInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') searchPapers();
+        });
+
+        /* ============================
+           CHATBOT LOGIC
+           ============================ */
+        let chatOpen = false;
+
+        function toggleChat() {
+            chatOpen = !chatOpen;
+            document.getElementById('chatPanel').classList.toggle('open', chatOpen);
+            const btn = document.getElementById('chatToggle');
+            btn.innerHTML = chatOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-leaf"></i>';
+            if (chatOpen && document.getElementById('chatMessages').children.length === 0) {
+                addBotMessage("Namaste! I am AyurBot, your Ayurvedic knowledge companion. Ask me about doshas, herbs like Ashwagandha or Turmeric, daily routines (Dinacharya), diet principles, Panchakarma, or anything related to the science of life. How may I guide you?");
+            }
+        }
+
+        function addBotMessage(text) {
+            const container = document.getElementById('chatMessages');
+            const msg = document.createElement('div');
+            msg.className = 'chat-msg bot';
+            msg.innerHTML = text.replace(/\n/g, '<br>');
+            container.appendChild(msg);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function addUserMessage(text) {
+            const container = document.getElementById('chatMessages');
+            const msg = document.createElement('div');
+            msg.className = 'chat-msg user';
+            msg.textContent = text;
+            container.appendChild(msg);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function showTyping() {
+            const container = document.getElementById('chatMessages');
+            const dots = document.createElement('div');
+            dots.className = 'typing-dots';
+            dots.id = 'typingIndicator';
+            dots.innerHTML = '<span></span><span></span><span></span>';
+            container.appendChild(dots);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function removeTyping() {
+            const t = document.getElementById('typingIndicator');
+            if (t) t.remove();
+        }
+
+        function findResponse(input) {
+            const lower = input.toLowerCase();
+            let bestMatch = null;
+            let bestScore = 0;
+
+            chatResponses.forEach(r => {
+                let score = 0;
+                r.patterns.forEach(p => {
+                    if (lower.includes(p)) score += p.length; /* longer matches score higher */
+                });
+                if (score > bestScore) { bestScore = score; bestMatch = r; }
+            });
+
+            if (bestMatch && bestScore > 0) return bestMatch.response;
+            return "That's an interesting question! While I don't have a specific answer for that in my current knowledge base, I'd suggest exploring the classical Ayurvedic texts — Charaka Samhita, Sushruta Samhita, or Ashtanga Hridayam. You can also try our Research Portal to find scientific papers on this topic. Is there anything else about doshas, herbs, or Ayurvedic practices I can help with?";
+        }
+
+        function sendChat() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            addUserMessage(text);
+            input.value = '';
+            showTyping();
+
+            const delay = Math.random() * 800 + 600;
+            setTimeout(() => {
+                removeTyping();
+                addBotMessage(findResponse(text));
+            }, delay);
+        }
+
+        /* ============================
+           INIT
+           ============================ */
+        /* Observe all initial reveal elements after a tick */
+        requestAnimationFrame(() => {
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+        const elementDetails = {
+            prithvi: {
+                title: "Prithvi (Earth)",
+                subtitle: "The Foundation of Structure",
+                color: "linear-gradient(135deg, #8B6914, #2C1810)",
+                history: "In Ayurvedic cosmogony, Prithvi represents the final stage of manifestation where energy becomes solid matter. It is the densest of the Mahabhutas, giving rise to our bones, teeth, and tissues. Historically, it symbolizes the 'Giver of Life'—providing the physical container for the soul.",
+                guidelines: [
+                    "Favor 'Grounding' foods like root vegetables, nuts, and whole grains.",
+                    "Incorporate weight-bearing exercises to maintain bone density.",
+                    "Use heavy, warming oils like sesame for Abhyanga (self-massage).",
+                    "Balance excess Prithvi (lethargy) with vigorous morning movement."
+                ]
+            },
+            jala: {
+                title: "Jala (Water)",
+                subtitle: "The Flow of Life",
+                color: "linear-gradient(135deg, #2E6B8A, #0F2B06)",
+                history: "Jala is the primordial 'Soma' or nectar. It is the cohesive force that allows cells to bond and nutrients to circulate. Ancient texts describe Jala as the bridge between the physical and emotional worlds, governing our sense of taste and fluid intelligence.",
+                guidelines: [
+                    "Prioritize hydration through warm water or herbal infusions.",
+                    "Include juicy fruits (melons, pears) to support the body's 'Rasa'.",
+                    "Practice swimming or water-side meditation to balance emotions.",
+                    "Avoid ice-cold drinks which douse the internal digestive fire."
+                ]
+            },
+            agni: {
+                title: "Agni (Fire)",
+                subtitle: "The Light of Transformation",
+                color: "linear-gradient(135deg, #C0550A, #2C1810)",
+                history: "Agni is the first word of the Rig Veda. It is not just physical fire, but the power of metabolism and intelligence. It transforms food into energy and experiences into wisdom. Without Agni, life is impossible as there is no conversion of matter into spirit.",
+                guidelines: [
+                    "Stoke your 'Jatharagni' (digestive fire) with ginger before meals.",
+                    "Avoid heavy meals after sunset when the sun's fire is absent.",
+                    "Incorporate cooling cooling herbs like mint or cilantro if heat is high.",
+                    "Engage in focused, purposeful activities to channel mental Agni."
+                ]
+            },
+            vayu: {
+                title: "Vayu (Air)",
+                subtitle: "The Breath of Movement",
+                color: "linear-gradient(135deg, #5A8A30, #1A3A0A)",
+                history: "Vayu is the force of Prana. It is the invisible driver of the universe—controlling the nervous system, heartbeat, and the firing of synapses. In the Gurukul tradition, Vayu is mastered through the breath to achieve stillness of mind.",
+                guidelines: [
+                    "Practice daily Nadi Shodhana (Alternate Nostril Breathing).",
+                    "Keep a consistent sleep schedule to calm the 'erratic' nature of Vayu.",
+                    "Favor warm, cooked, and slightly oily foods over raw/dry salads.",
+                    "Minimize multitasking and loud environments to protect the nervous system."
+                ]
+            },
+            akasha: {
+                title: "Akasha (Ether)",
+                subtitle: "The Vessel of Space",
+                color: "linear-gradient(135deg, #6B5A8A, #2C1810)",
+                history: "Akasha is the subtlest element—the canvas upon which the other four are painted. It is associated with sound (Shabda) and represents the infinite space within our own consciousness. It is the element of pure potentiality.",
+                guidelines: [
+                    "Practice 'Mauna' (silence) for 15 minutes daily to clear mental space.",
+                    "Maintain a clutter-free living environment to allow energy to circulate.",
+                    "Use 'Akasha Mudra' during meditation to connect with higher intuition.",
+                    "Favor light, easily digestible foods that don't cause congestion."
+                ]
+            }
+        };
+
+        function openElementModal(key) {
+            const data = elementDetails[key];
+            const modal = document.getElementById('elementModal');
+            const content = document.getElementById('modalContent');
+
+            // Update Content
+            document.getElementById('modalHeader').style.background = data.color;
+            document.getElementById('modalTitle').innerText = data.title;
+            document.getElementById('modalSubtitle').innerText = data.subtitle;
+            document.getElementById('modalHistory').innerText = data.history;
+
+            const guideList = document.getElementById('modalGuidelines');
+            guideList.innerHTML = data.guidelines.map(g =>
+                `<li class="flex items-start gap-3 text-gray-600 italic">
+      <i class="fa-solid fa-leaf mt-1 text-xs" style="color:var(--green-mid)"></i> 
+      <span>${g}</span>
+    </li>`
+            ).join('');
+
+            // Show Modal with Animation
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-90', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeElementModal() {
+            const content = document.getElementById('modalContent');
+            const modal = document.getElementById('elementModal');
+
+            content.classList.add('scale-90', 'opacity-0');
+            content.classList.remove('scale-100', 'opacity-100');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 400);
+        }
+        stressTracker.addEventListener('input', () => {
+
+            stressValue.innerText =
+                stressTracker.value;
+
+        });
+
+        function generateWeeklyAnalysis(data) {
+
+            const analysisBox =
+                document.getElementById('weeklyAnalysis');
+
+            const analysisText =
+                document.getElementById('analysisText');
+
+            let avgSleep = 0;
+
+            let avgStress = 0;
+
+            data.forEach(item => {
+
+                avgSleep += Number(item.sleep);
+
+                avgStress += Number(item.stress);
+
+            });
+
+            avgSleep =
+                (avgSleep / data.length).toFixed(1);
+
+            avgStress =
+                (avgStress / data.length).toFixed(1);
+
+            let message = "";
+
+            /* Stress Analysis */
+
+            if (avgStress > 7) {
+
+                message +=
+                    "Your stress levels appear elevated this week. ";
+
+            }
+
+            /* Sleep Analysis */
+
+            if (avgSleep < 6) {
+
+                message +=
+                    "Your sleep consistency appears low. ";
+
+            }
+
+            /* Balanced Analysis */
+
+            if (avgStress <= 5 && avgSleep >= 7) {
+
+                message +=
+                    "Your wellness balance appears stable this week. ";
+
+            }
+
+            /* Final Summary */
+
+            message +=
+                " Average Sleep: " + avgSleep + " hrs. " +
+                " Average Stress: " + avgStress + "/10";
+
+            analysisText.innerText = message;
+
+            analysisBox.classList.remove('hidden');
+
+        }
+        function saveTrackerData() {
+
+            alert("Tracker button working!");
+
+        }
+
+    </script>
+    <!-- Element Detail Modal -->
+    <div id="elementModal" class="fixed inset-0 z-[2000] hidden flex items-center justify-center p-4 md:p-6">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-md" onclick="closeElementModal()"></div>
+        <div id="modalContent"
+            class="relative bg-white w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl transition-all duration-500 transform scale-90 opacity-0">
+            <div id="modalHeader" class="p-8 md:p-12 text-white relative">
+                <button onclick="closeElementModal()"
+                    class="absolute top-6 right-6 text-2xl hover:rotate-90 transition-transform duration-300">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <h3 id="modalTitle" class="font-display text-4xl mb-2"></h3>
+                <p id="modalSubtitle" class="italic text-lg opacity-90"></p>
+            </div>
+            <div class="p-8 md:p-12 max-h-[60vh] overflow-y-auto">
+                <div class="mb-8">
+                    <h5 class="font-bold text-xs uppercase tracking-[0.3em] mb-4" style="color:var(--gold-dark)">The
+                        Cosmic History</h5>
+                    <p id="modalHistory" class="text-lg leading-relaxed text-gray-700 font-serif"></p>
+                </div>
+                <div class="pt-8 border-t border-gray-100">
+                    <h5 class="font-bold text-xs uppercase tracking-[0.3em] mb-4" style="color:var(--gold-dark)">Daily
+                        Guidelines</h5>
+                    <ul id="modalGuidelines" class="space-y-3"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sleepTracker =
+            document.getElementById("sleepTracker");
+
+        const stressTracker =
+            document.getElementById("stressTracker");
+
+        const sleepValue =
+            document.getElementById("sleepValue");
+
+        const stressValue =
+            document.getElementById("stressValue");
+
+        /* Live Slider Updates */
+
+        sleepTracker.addEventListener("input", () => {
+
+            sleepValue.innerText =
+                sleepTracker.value;
+
+        });
+
+        stressTracker.addEventListener("input", () => {
+
+            stressValue.innerText =
+                stressTracker.value;
+
+        });
+
+       /* Wellness Tracker */
+
+function saveTrackerData() {
+
+    const sleep =
+        Number(sleepTracker.value);
+
+    const stress =
+        Number(stressTracker.value);
+
+    let message = "";
+
+    /* Sleep Analysis */
+
+    if(sleep < 6){
+
+        message +=
+        "Your sleep appears low today.<br>";
+
+    } else {
+
+        message +=
+        "Your sleep level looks healthy.<br>";
+
+    }
+
+    /* Stress Analysis */
+
+    if(stress > 7){
+
+        message +=
+        "Stress levels are elevated.<br>";
+
+    } else {
+
+        message +=
+        "Stress levels appear balanced.<br>";
+
+    }
+
+    /* Summary */
+
+    message +=
+
+    "<br><strong>Sleep:</strong> " +
+    sleep +
+
+    " hrs | <strong>Stress:</strong> " +
+    stress +
+    "/10";
+
+    /* Yoga Recommendations */
+
+    if(stress > 7){
+
+        message +=
+
+        "<br><br>🧘 <strong>Recommended Yoga:</strong><br>" +
+
+        "• Anulom Vilom<br>" +
+
+        "• Balasana<br>" +
+
+        "• Bhramari Pranayama";
+
+    }
+
+    /* Sleep Recovery */
+
+    if(sleep < 6){
+
+        message +=
+
+        "<br><br>🌙 <strong>Sleep Recovery Practices:</strong><br>" +
+
+        "• Yoga Nidra<br>" +
+
+        "• Viparita Karani<br>" +
+
+        "• Evening Meditation";
+
+    }
+
+    /* Show Insight */
+
+    const insight =
+        document.getElementById("wellnessInsight");
+
+    const insightMessage =
+        document.getElementById("insightMessage");
+
+    insightMessage.innerHTML =
+        message;
+
+    insight.classList.remove("hidden");
+    /* Show Weekly History */
+
+    showWeeklyHistory();
+
+
+}
+/* Weekly History */
+
+function showWeeklyHistory() {
+
+    const weeklyData =
+
+    JSON.parse(
+        localStorage.getItem("weeklyWellness")
+    ) || [];
+
+    const historyBox =
+    document.getElementById("weeklyHistory");
+
+    historyBox.innerHTML = "";
+
+    weeklyData.forEach(entry => {
+
+        historyBox.innerHTML += `
+
+        <div class="p-5 rounded-2xl bg-white shadow mb-4">
+
+            <h4 class="text-xl mb-2">
+
+            ${entry.date}
+
+            </h4>
+
+            <p>
+
+            Sleep:
+            ${entry.sleep} hrs
+
+            </p>
+
+            <p>
+
+            Stress:
+            ${entry.stress}/10
+
+            </p>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+/* Load Existing Data */
+
+showWeeklyHistory();
+
+</script>
+
+</body>
+</html>
